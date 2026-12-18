@@ -1322,7 +1322,7 @@
 
     <div class="hero-media" aria-hidden="true">
         <img src="assets/img/hero-port.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async" data-media>
-        <!-- The video is added by script on larger screens only, and never when reduced motion is requested. -->
+        <!-- If HERO_VIDEO_SRC is set in the script below, a video is added on larger screens only, and never when reduced motion is requested. -->
     </div>
 
     <div class="container hero-content">
@@ -1433,7 +1433,7 @@
                 <div class="card-media-wrap">
                     <div class="card-media">
                         <img src="assets/img/service-import.webp" width="800" height="600" loading="lazy" decoding="async" data-media
-                             alt="Stacks of shipping containers in a port container yard">
+                             alt="Stacks of blue and white shipping containers seen from above in a container yard">
                     </div>
                     <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-import"/></svg></div>
                 </div>
@@ -1447,7 +1447,7 @@
                 <div class="card-media-wrap">
                     <div class="card-media">
                         <img src="assets/img/service-export.webp" width="800" height="600" loading="lazy" decoding="async" data-media
-                             alt="Aerial view of a container ship loaded with cargo at sea">
+                             alt="Aerial view of a container ship fully loaded with containers at sea">
                     </div>
                     <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-export"/></svg></div>
                 </div>
@@ -1461,7 +1461,7 @@
                 <div class="card-media-wrap">
                     <div class="card-media">
                         <img src="assets/img/service-sourcing.webp" width="800" height="600" loading="lazy" decoding="async" data-media
-                             alt="Close-up of a handshake over business documents">
+                             alt="Close-up of a business handshake over a desk with documents">
                     </div>
                     <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></div>
                 </div>
@@ -1475,7 +1475,7 @@
                 <div class="card-media-wrap">
                     <div class="card-media">
                         <img src="assets/img/service-coordination.webp" width="800" height="600" loading="lazy" decoding="async" data-media
-                             alt="Hands working on a laptop next to printed trade documents">
+                             alt="Hands pointing at a printed contract beside a laptop">
                     </div>
                     <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg></div>
                 </div>
@@ -1553,7 +1553,7 @@
                 <div class="card-media-wrap">
                     <div class="card-media">
                         <img src="assets/img/cat-food.webp" width="800" height="600" loading="lazy" decoding="async" data-media
-                             alt="Spices including turmeric, dried chillies and coriander seeds in burlap sacks">
+                             alt="Small burlap sacks of dried red chillies, turmeric root and coriander seeds">
                     </div>
                     <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></div>
                 </div>
@@ -1567,7 +1567,7 @@
                 <div class="card-media-wrap">
                     <div class="card-media">
                         <img src="assets/img/cat-industrial.webp" width="800" height="600" loading="lazy" decoding="async" data-media
-                             alt="Steel pipes stored on racks in an industrial warehouse">
+                             alt="Steel pipes and tubes stored on long racks in an industrial warehouse">
                     </div>
                     <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-factory"/></svg></div>
                 </div>
@@ -1581,7 +1581,7 @@
                 <div class="card-media-wrap">
                     <div class="card-media">
                         <img src="assets/img/cat-specialty.webp" width="800" height="600" loading="lazy" decoding="async" data-media
-                             alt="Gloved hands holding an inspection checklist">
+                             alt="Gloved hands holding a clipboard for an inspection checklist">
                     </div>
                     <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-gem"/></svg></div>
                 </div>
@@ -1908,6 +1908,10 @@
     // Leave empty to hide the WhatsApp button.
     var WHATSAPP_NUMBER = "";
 
+    // Hero video (MP4, H.264, no audio, under 6 MB), e.g. "assets/video/hero-port.mp4".
+    // Leave empty to show the hero photo only.
+    var HERO_VIDEO_SRC = "";
+
     /* ---------- Year ---------- */
 
     document.getElementById("year").textContent = new Date().getFullYear();
@@ -1951,7 +1955,7 @@
     var videoOK = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
     var saveData = navigator.connection && navigator.connection.saveData;
 
-    if (videoOK.matches && !saveData) {
+    if (HERO_VIDEO_SRC && videoOK.matches && !saveData) {
         var holder = document.querySelector(".hero-media");
         var video = document.createElement("video");
         video.muted = true;
@@ -1966,7 +1970,7 @@
         video.style.transition = "opacity 0.8s ease";
 
         var source = document.createElement("source");
-        source.src = "assets/video/hero-port.mp4";
+        source.src = HERO_VIDEO_SRC;
         source.type = "video/mp4";
         video.appendChild(source);
 
